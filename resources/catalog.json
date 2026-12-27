@@ -1,0 +1,77 @@
+{
+  "profile": [
+    "library",
+    "01-账号定位/个人Brief.md",
+    "file"
+  ],
+  "topics": [
+    "library",
+    "03-选题与灵感/选题库.md",
+    "file"
+  ],
+  "authors": [
+    "library",
+    "02-对标研究/对标账号/总表.md",
+    "file"
+  ],
+  "cases": [
+    "library",
+    "05-个人实战案例/个人案例与实测库.md",
+    "file"
+  ],
+  "voice": [
+    "library",
+    "04-创作经验/文案与口播/口播语料.md",
+    "file"
+  ],
+  "takes": [
+    "library",
+    "04-创作经验/文案与口播/实拍口播对照.md",
+    "file"
+  ],
+  "cuts": [
+    "library",
+    "04-创作经验/剪辑与视觉审美/剪辑判断案例.md",
+    "file"
+  ],
+  "reviews": [
+    "library",
+    "06-作品复盘/README.md",
+    "file"
+  ],
+  "reports": [
+    "reports",
+    ".",
+    "dir"
+  ],
+  "needs": [
+    "reports",
+    "观众需求",
+    "dir"
+  ],
+  "footage": [
+    "footage",
+    ".",
+    "dir"
+  ],
+  "reels": [
+    "reels",
+    ".",
+    "dir"
+  ],
+  "motion": [
+    "assets",
+    "动效总览.html",
+    "file"
+  ],
+  "audio": [
+    "assets",
+    "音频素材/试听页.html",
+    "file"
+  ],
+  "logos": [
+    "logos",
+    "README.md",
+    "file"
+  ]
+}

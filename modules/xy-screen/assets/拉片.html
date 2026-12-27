@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src file: data: 'self'">
+<title>交互拉片</title>
+<style>
+*{box-sizing:border-box}body{background:#111719;color:#f4f6ee;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;margin:0}main{max-width:1280px;margin:0 auto;padding:22px}header,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}header{justify-content:space-between;margin-bottom:16px}h1{font-size:21px;margin:0}small,#src{color:#b3c2c4;overflow-wrap:anywhere}#src{font-size:13px}strong,.hot,dt{color:#a5ecc9}strong{font-size:13px;letter-spacing:1px}section,aside{min-width:0}article{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(330px,1fr);gap:18px}aside,section{background:#1c2529;border-radius:14px;padding:15px}video{display:block;width:100%;max-height:55vh;background:#070909;border-radius:7px}canvas{display:block;width:100%;height:86px;background:#101618;cursor:crosshair;margin:10px 0;border-radius:6px}.row{margin-top:10px}button,select{background:#2c393d;color:#f3f6f5;border:1px solid #3c5055;font:inherit;padding:6px 11px;border-radius:7px;cursor:pointer}button:hover{border-color:#a5ecc9}button.active,#play{color:#0d2b23;background:#a5ecc9;border-color:transparent}time{font:600 17px Consolas,monospace;color:#ffc887}#clock{margin-right:auto}.scroll{display:flex;gap:6px;max-width:100%;overflow:auto;padding-bottom:6px}.scroll button{flex:none;font:14px/1.6 Consolas,monospace}.label{margin-top:16px;font-size:12px;letter-spacing:1px;color:#b5c6c9}.title{font-weight:600;font-size:20px;margin:10px 0;overflow-wrap:anywhere}dl{display:grid;grid-template-columns:3em 1fr;gap:10px 5px;margin:10px 0 0}dt,dd{margin:0;overflow-wrap:anywhere}dd{color:#e1e8eb}dt:nth-last-of-type(2){color:#ffbe80}#reuse{background:#13211f;padding:12px;border-radius:7px;margin-top:16px}#reuse dt{color:#ffc887}#alert{color:#ffc887}footer{font-size:12px;color:#a2b6be;margin-top:16px;overflow-wrap:anywhere}input{width:100%;accent-color:#a5ecc9}#wavehint{font-size:12px;color:#b5c6c9}
+@media(max-width:840px){main{padding:10px}article{display:block}section,aside{padding:11px}aside{margin-top:10px}header{margin:4px 0 10px}video{max-height:42vh}button,select{font-size:14px;padding:7px 9px}canvas{height:62px}.row{gap:6px}}
+[hidden]{display:none!important}</style>
+<main><header><div><strong id="badge"></strong><h1>交互拉片</h1><div id="src"></div></div><time id="span"></time></header>
+<article><section><video id="v" playsinline controls preload="auto" src="@MEDIA@"></video>
+<div id="alert" role="alert"></div><div class="row"><time id="clock"></time><button id="play">播放本段</button><button id="loop" aria-pressed="false">循环关</button>
+<select id="rate" aria-label="速度"><option>0.25×</option><option>0.5×</option><option>0.75×</option><option selected>1×</option><option>1.5×</option></select></div>
+<canvas id="wave" aria-label="原片选区波形，点击定位"></canvas><input type="range" id="seek" min="0" step=".001" value="0" aria-label="定位">
+<div id="wavehint"></div><div class="row"><button id="prev">← 上一关键点</button><button id="next">下一关键点 →</button></div>
+<div class="label">片段　/　点选跳转</div><div class="scroll" id="segments"></div><div class="label">关键点　/　原片时间</div><div class="scroll" id="marks"></div>
+</section><aside><strong id="num"></strong><div class="title" id="question"></div><div id="range"></div><dl id="notes"></dl><div id="reuse"><strong>用于下一条　/　候选做法</strong><dl id="tips"></dl></div></aside></article>
+<footer id="footer"></footer></main>
+<script>
+const data=@DATA@;
+const $=id=>document.getElementById(id), v=$('v'), rows=data.片段, meta=data.片源, lo=meta.起, len=meta.止-lo, peaks=data.波形;
+let idx=0, single=false, loop=false, gap=false;
+const now=()=>lo+v.currentTime;
+const times=Array.from(new Set(rows.flatMap(r=>[r.起,...r.关键点]))).sort((a,b)=>a-b);
+function fmt(t){let ms=Math.round(t*1000);return String(Math.floor(ms/60000)).padStart(2,'0')+':'+(ms%60000/1000).toFixed(3).padStart(6,'0')}
+function put(id,s){$(id).textContent=s}
+function button(id,s,fn){const b=document.createElement('button');b.textContent=s;b.onclick=fn;$(id).append(b);return b}
+function pairs(id,r,fields){$(id).replaceChildren();for(const k of fields){const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=k;d.textContent=r[k]||'尚未核实';$(id).append(t,d)}}
+put('badge',''+data.看片+'   ·   '+rows.length+' 段');put('src',[meta.作者,meta.来源].filter(Boolean).join('　'));put('span',fmt(lo)+' – '+fmt(meta.止));
+put('footer','原片时间基准 · '+(data.看片==='机器候选'?'按画面变化提名，起止与关键点需复看。':'执行者看片记录，推断与建议待验证。')+'区间外不作判断。片源 SHA-256  '+meta.SHA256);
+put('wavehint',!meta.音轨?'无音轨 · 灰线仅表示时间轴':peaks.some(x=>x)?'原混音峰值 · 每格 10 毫秒 · 点波形定位，橙线为播放位置':'音轨未检出非零峰值');
+function draw(){
+ const c=$('wave'),w=c.width=c.clientWidth*2,h=c.height=c.clientHeight*2,g=c.getContext('2d'),r=rows[idx];
+ g.fillStyle='#28483f';g.fillRect((r.起-lo)/len*w,0,(r.止-r.起)/len*w,h);
+ g.fillStyle='#779391';g.fillRect(0,h/2,w,1);g.fillStyle='#96dcb8';
+ for(let x=0;x<w;x+=3){let p=0;for(let i=Math.floor(x/w*len*100);i<Math.ceil((x+3)/w*len*100);i++)p=Math.max(p,peaks[i]||0);
+ g.fillRect(x,h*(.5-p/210),2,h*p/105)}
+ g.fillStyle='#e3ece8';for(let k of r.关键点)g.fillRect((k-lo)/len*w,0,2,14);
+ g.fillStyle='#ffc887';g.fillRect(v.currentTime/len*w,0,4,h)
+}
+function show(i){
+ gap=false;$('notes').hidden=false;$('reuse').hidden=false;$('marks').hidden=false;
+ idx=i;const r=rows[i];put('num','片段 '+(i+1)+' / '+rows.length);put('question',r.问题||'画面变化候选，待看听');put('range',fmt(r.起)+' – '+fmt(r.止));
+ pairs('notes',r,['动作','口播','运镜','转场','声音','推断','参数']);pairs('tips',r,['借用','不用']);
+ const items=$('segments').children;for(const b of items)b.classList.remove('active');items[i].classList.add('active');
+ $('segments').scrollLeft=items[i].offsetLeft-items[0].offsetLeft;
+ $('marks').replaceChildren();for(const t of [...r.关键点].sort((a,b)=>a-b))button('marks',fmt(t),()=>jump(t));
+ draw()
+}
+function jump(t){v.pause();single=false;v.currentTime=Math.max(0,Math.min(t-lo,len));const i=rows.findIndex(r=>t>=r.起&&t<r.止);if(i>=0)show(i);tick()}
+function tick(){
+ const t=now(),r=rows[idx];
+ if((single||loop)&&t>=r.止-.001&&!v.seeking){
+  if(loop){v.currentTime=r.起-lo;if(v.paused)v.play()}else{v.pause();single=false;v.currentTime=Math.max(r.起-lo,r.止-lo-.015)}
+ }else if(!single&&!loop&&(gap||t<r.起||t>=r.止)){
+  const i=rows.findIndex(r=>t>=r.起&&t<r.止);
+  if(i>=0){show(i)}else if(!gap&&t<meta.止){
+   gap=true;put('question','这段没有观察记录');put('range','请选下方已有片段');put('num','未覆盖');
+   $('notes').hidden=$('reuse').hidden=$('marks').hidden=true
+  }
+ }
+ put('clock',fmt(now()));$('seek').value=v.currentTime;draw()
+}
+rows.forEach((r,i)=>button('segments',(i+1)+' · '+fmt(r.起),()=>jump(r.起)));
+$('seek').max=len;$('seek').oninput=e=>jump(lo+Number(e.target.value));
+$('prev').onclick=()=>jump(times.filter(x=>x<now()-.002).pop()??times[0]);
+$('next').onclick=()=>jump(times.find(x=>x>now()+.002)??times.at(-1));
+$('wave').onclick=e=>jump(lo+e.offsetX/e.target.clientWidth*len);
+$('rate').onchange=e=>v.playbackRate=parseFloat(e.target.value);
+$('loop').onclick=()=>{loop=!loop;$('loop').classList.toggle('active',loop);$('loop').setAttribute('aria-pressed',loop);put('loop',loop?'循环开':'循环关')};
+$('play').onclick=()=>{show(idx);v.currentTime=rows[idx].起-lo;single=true;v.play()};
+v.onerror=()=>put('alert','无法播放，请核同目录预览文件或本地浏览器 H.264 支持。');
+v.onloadedmetadata=v.ontimeupdate=v.onseeked=window.onresize=tick;
+v.onplay=()=>{function frame(){if(!v.paused){tick();requestAnimationFrame(frame)}}frame()};
+show(0);tick()
+</script></html>

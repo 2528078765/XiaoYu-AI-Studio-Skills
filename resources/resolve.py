@@ -7,6 +7,24 @@ import sys
 BASE = Path(__file__).resolve().parent
 CATALOG = json.loads((BASE / "catalog.json").read_text(encoding="utf-8"))
 
+def checked_source(path, within=None):
+    home = Path.home()
+    if path == path.parent or path == home or path.name.casefold() == "skill.md":
+        raise ValueError("outside source boundary")
+    target = path.resolve(strict=True)
+    home = home.resolve()
+    if (target == target.parent or target == home or target.is_relative_to(BASE.parent)
+            or target.name.casefold() == "skill.md"
+            or (within is not None and not target.is_relative_to(within))):
+        raise ValueError("outside source boundary")
+    # Probe one known marker per ancestor. Never list a directory.
+    folder = target if target.is_dir() else target.parent
+    while folder != folder.parent and not home.is_relative_to(folder):
+        if (folder / "SKILL.md").is_file():
+            raise ValueError("skill contents are not sources")
+        folder = folder.parent
+    return target
+
 def resolve(mapping, key):
     folder, leaf, kind = CATALOG[key]
     roots = mapping.get("roots", {})
@@ -17,10 +35,8 @@ def resolve(mapping, key):
     root = Path(value)
     if not root.is_absolute() or str(root).startswith(("//", "\\\\")):
         raise ValueError("use a local absolute path")
-    root = root.resolve(strict=True)
-    item = root if key in overrides else (root / leaf).resolve(strict=True)
-    if not item.is_relative_to(root) or item.is_relative_to(BASE.parent):
-        raise ValueError("outside source boundary")
+    root = checked_source(root)
+    item = root if key in overrides or leaf == "." else checked_source(root / leaf, root)
     if kind == "file" and not item.is_file() or kind == "dir" and not item.is_dir():
         raise ValueError("wrong source type")
     return item

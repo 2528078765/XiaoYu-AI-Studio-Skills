@@ -1,6 +1,16 @@
 # Deny new files by default. Review and list new references and programs here.
 *
 !/.gitignore
+!/LICENSE
+!/LICENSING.md
+# Public index and tools only. Keep footage and working catalogues outside Git.
+!/assets/
+!/assets/README.md
+!/assets/catalog.csv
+!/assets/index.html
+!/assets/library.py
+!/assets/research.md
+!/assets/test_library.py
 !/README.md
 !/VERSIONS.md
 !/NOTICES.md
@@ -18,7 +28,19 @@
 !/notices/Humanizer-MIT.txt
 !/modules/
 !/modules/xy-*/
-!/modules/xy-*/SKILL.md
+!/modules/xy-cards/SKILL.md
+!/modules/xy-cover/SKILL.md
+!/modules/xy-finish/SKILL.md
+!/modules/xy-motion/SKILL.md
+!/modules/xy-release/SKILL.md
+!/modules/xy-retro/SKILL.md
+!/modules/xy-rough/SKILL.md
+!/modules/xy-safety/SKILL.md
+!/modules/xy-screen/SKILL.md
+!/modules/xy-script/SKILL.md
+!/modules/xy-shoot/SKILL.md
+!/modules/xy-topic/SKILL.md
+!/modules/xy-voice/SKILL.md
 !/modules/xy-*/references/
 !/modules/xy-*/scripts/
 !/modules/xy-*/assets/

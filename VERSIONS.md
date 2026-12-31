@@ -1,24 +1,45 @@
 # 版本索引
 
-本表是各模块版本的唯一登记处。版本号只表示候选内容，不代表启用。只调措辞或修错升补丁位，新增兼容方法升次版本，改变输入、权限边界或不兼容接口升主版本。正文及配套一起更新。共用接口变化时复测受影响模块，留住上一版引用。私人实测结果按[对照记录](comparison.md)另存。
+总入口 `2.0.0` 从 `1.10.1` 接续。B-roll 制作的输入从定稿改为本人交接的可用粗剪或明确指定的实拍声画时间线，独立全屏镜头同样适用。拍摄、视觉与精剪的交接规则同步更新，前版分别为 xy-shoot 0.6.1、xy-motion 0.6.1、xy-finish 0.4.2。
+
+上一版 `1.10.1` 从 `1.10.0` 接续，修正只聊创作思路时跳过本地取材的问题。按[取舍](resources/取材与沉淀.md)查原文，分核事实和表达，按已有授权沉淀经验。项目启用状态以实际入口为准。
+
+本表是各模块版本的唯一登记处。版本号标识内容，项目是否启用由所在项目声明。只调措辞或修错升补丁位，新增兼容方法升次版本，改变输入、权限边界或不兼容接口升主版本。正文及配套一起更新。共用接口变化时复测受影响模块，留住上一版引用。私人实测结果按[对照记录](comparison.md)另存。
 
 | 入口 | 版本 | 职能 | 真实作品 |
 | --- | --- | --- | --- |
-| [xy-guide](xy-guide/SKILL.md) | 0.1.0 | 总入口 · 按意图选用专业方法，保持同一期与权限边界 | 未实测 |
-| [xy-topic](modules/xy-topic/SKILL.md) | 0.1.0 | 选题 · 查重、验证需求、比较候选与同号基线 | 未实测 |
-| [xy-screen](modules/xy-screen/SKILL.md) | 0.1.0 | 对标拉片 · 对齐原片、原话、实听范围和镜头机制 | 未实测 |
-| [xy-script](modules/xy-script/SKILL.md) | 0.1.0 | 编导 · 组织观众收获、叙事和主稿 | 未实测 |
-| [xy-voice](modules/xy-voice/SKILL.md) | 0.1.0 | 口播审稿 · 按手改连读，去 AI 味与局部精简 | 未实测 |
-| [xy-shoot](modules/xy-shoot/SKILL.md) | 0.1.0 | 拍摄与演示 · 选择拍法、准备实测卡和录屏 | 未实测 |
-| [xy-rough](modules/xy-rough/SKILL.md) | 0.1.0 | 粗剪 · 辨认素材、选遍、补录、锁版交接 | 未实测 |
-| [xy-finish](modules/xy-finish/SKILL.md) | 0.1.0 | 精剪与审片 · 接手手剪，核字幕、声音和同版预览 | 未实测 |
-| [xy-motion](modules/xy-motion/SKILL.md) | 0.1.0 | 视觉设计 · 原创全屏动画、肩侧提示、跟焦与转场 | 未实测 |
-| [xy-cover](modules/xy-cover/SKILL.md) | 0.1.0 | 视频封面 · 本人实照合成边界与分端缩略图自检 | 未实测 |
-| [xy-cards](modules/xy-cards/SKILL.md) | 0.1.0 | 独立图文 · 小红书图文的截图、顺序与正文 | 未实测 |
-| [xy-safety](modules/xy-safety/SKILL.md) | 0.1.0 | 合规与分版 · 按实际行为、去向、隐私与版本逐端判断 | 未实测 |
-| [xy-release](modules/xy-release/SKILL.md) | 0.1.0 | 发布准备 · 分平台文案、版本校验与授权状态 | 未实测 |
-| [xy-retro](modules/xy-retro/SKILL.md) | 0.1.0 | 作品复盘 · 可比数据、真实反馈与方法对照 | 未实测 |
-| [资源与工具适配](resources/README.md) | 0.1.0 | 本地只读路径和依赖边界 | 未实测 |
+| [xy-guide](xy-guide/SKILL.md) | 2.0.0 | 总入口 · 按意图、证据和确认状态推进 | 未实测 |
+| [xy-topic](modules/xy-topic/SKILL.md) | 0.3.1 | 选题 · 任务、证据和案例取舍 | 未实测 |
+| [xy-screen](modules/xy-screen/SKILL.md) | 0.2.1 | 对标拉片 · 主次参考、时码和归档 | 未实测 |
+| [xy-script](modules/xy-script/SKILL.md) | 0.9.0 | 编导 · 一屏骨架、可念稿、实操送审稿与分端纯提词 | 未实测 |
+| [xy-voice](modules/xy-voice/SKILL.md) | 0.6.0 | 口播审稿 · 写前读同场景、手改对照与原样通过 | 未实测 |
+| [xy-shoot](modules/xy-shoot/SKILL.md) | 1.0.0 | 拍摄与演示 · 定稿后排拍法，交接实拍时间线后再制插镜 | 未实测 |
+| [xy-rough](modules/xy-rough/SKILL.md) | 0.1.1 | 粗剪 · 辨认素材、选遍、补录、锁版交接 | 未实测 |
+| [xy-finish](modules/xy-finish/SKILL.md) | 1.0.0 | 精剪与审片 · 保留手剪与原声，按实拍时间线定插镜并连看同版预览 | 未实测 |
+| [xy-motion](modules/xy-motion/SKILL.md) | 1.0.0 | 视觉设计 · 拍前留意图，按交接声画设计和制作插镜 | 未实测 |
+| [xy-cover](modules/xy-cover/SKILL.md) | 1.1.2 | 视频封面 · 题意防误读、默认本人参与、拍法与标题层次、字形设计、实照合成边界与分端小图复核 | 未实测 |
+| [xy-cards](modules/xy-cards/SKILL.md) | 0.1.1 | 独立图文 · 小红书图文的截图、顺序与正文 | 未实测 |
+| [xy-safety](modules/xy-safety/SKILL.md) | 0.1.1 | 合规与分版 · 按实际行为、去向、隐私与版本逐端判断 | 未实测 |
+| [xy-release](modules/xy-release/SKILL.md) | 1.0.1 | 发布准备 · 分平台文案、版本校验与授权状态 | 未实测 |
+| [xy-retro](modules/xy-retro/SKILL.md) | 0.2.0 | 作品复盘 · 同类情境复验 | 未实测 |
+| [资源与工具适配](resources/README.md) | 0.5.1 | 本地只读映射、正式取材索引与核对工具 | 未实测 |
+
+## 项目入口
+
+创作讨论取材修正前为 xy-topic 0.3.0、资源与工具适配 0.5.0。接入正式取材索引前为资源与工具适配 0.4.0。原文取材前为 xy-topic 0.2.0、xy-script 0.8.1、xy-voice 0.5.2、xy-retro 0.1.2、资源与工具适配 0.3.2。
+
+以下留作历史。xy-guide 1.10.0 从 1.9.0 接续。xy-guide 1.9.0 从 1.8.1 接续。xy-guide 1.8.1 从 1.8.0 接续。xy-guide 1.8.0 从 1.7.0 接续。本轮精简前为 xy-script 0.8.0、xy-voice 0.5.0、xy-shoot 0.6.0、xy-screen 0.2.0、xy-cover 1.1.0。删句对照与封面只评的阅读条件修正前为 xy-voice 0.5.1、xy-cover 1.1.1。
+
+首轮候选从 xy-guide 1.6.2、xy-topic 0.1.2、xy-screen 0.1.2、xy-script 0.6.0、xy-voice 0.3.0、xy-shoot 0.5.1 接续。
+视觉与交付相关的前版为 xy-finish 0.4.1、xy-motion 0.6.0、xy-retro 0.1.1。
+
+xy-guide 自 1.1.0 起支持项目一次启用、分阶段选读，当前版本以上表为准。专业模块和资料说明同步修正适用范围，原有试用隔离、制作和发布授权要求不变。此前从 xy-guide 1.5.1、xy-topic 0.1.1、xy-shoot 0.4.2、xy-finish 0.4.0 接续，沿用本期进度与既有目录。首稿与接续规则修正前为 xy-guide 1.6.0、xy-screen 0.1.1、xy-script 0.5.2、xy-shoot 0.5.0。
+
+[开头与兑现](modules/xy-script/references/段落与开头.md#从开头到兑现)沿用原有交稿和审稿流程，前版为 xy-guide 1.6.1、xy-script 0.5.3、xy-voice 0.2.2。
+
+## 视频封面路径变更
+
+xy-guide 0.1.1、xy-cover 0.4.0 和 xy-release 0.1.0 均升至 1.0.0。建期、交图与取图改用当期根下唯一的 `05-封面`，不兼容旧取图位置，按目录接口变更升主版本。该次目录调整不改变启用范围。
 
 ## 分工对照
 

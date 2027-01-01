@@ -1,6 +1,8 @@
 # 版本索引
 
-总入口 `2.1.2` 从 `2.1.1` 接续。修正短引表头识别和技能目录隔离，资源与工具适配从 0.6.1 接续。
+总入口 `2.2.0` 从 `2.1.2` 接续。拍前按定稿通读选镜，交接后按实拍声画定时。新增可选[本机剪辑对时](resources/剪辑对时.md)，粗剪按委托选遍，精剪保留手剪原线。前版 xy-shoot、xy-motion、xy-finish 均为 1.0.0，xy-rough 为 0.1.1，资源与工具适配为 0.6.2。合成片验证不计真实作品。
+
+上一版 `2.1.2` 从 `2.1.1` 接续。修正短引表头识别和技能目录隔离，资源与工具适配从 0.6.1 接续。
 
 上一版 `2.1.1` 从 `2.1.0` 接续。修正月表回查与脱敏短引定位，资源与工具适配从 0.6.0 接续。
 
@@ -14,21 +16,21 @@
 
 | 入口 | 版本 | 职能 | 真实作品 |
 | --- | --- | --- | --- |
-| [xy-guide](xy-guide/SKILL.md) | 2.1.2 | 总入口 · 按意图、证据和确认状态推进 | 未实测 |
+| [xy-guide](xy-guide/SKILL.md) | 2.2.0 | 总入口 · 按意图、证据和确认状态推进 | 未实测 |
 | [xy-topic](modules/xy-topic/SKILL.md) | 0.3.1 | 选题 · 任务、证据和案例取舍 | 未实测 |
 | [xy-screen](modules/xy-screen/SKILL.md) | 0.2.1 | 对标拉片 · 主次参考、时码和归档 | 未实测 |
 | [xy-script](modules/xy-script/SKILL.md) | 0.9.0 | 编导 · 一屏骨架、可念稿、实操送审稿与分端纯提词 | 未实测 |
 | [xy-voice](modules/xy-voice/SKILL.md) | 0.6.0 | 口播审稿 · 写前读同场景、手改对照与原样通过 | 未实测 |
-| [xy-shoot](modules/xy-shoot/SKILL.md) | 1.0.0 | 拍摄与演示 · 定稿后排拍法，交接实拍时间线后再制插镜 | 未实测 |
-| [xy-rough](modules/xy-rough/SKILL.md) | 0.1.1 | 粗剪 · 辨认素材、选遍、补录、锁版交接 | 未实测 |
-| [xy-finish](modules/xy-finish/SKILL.md) | 1.0.0 | 精剪与审片 · 保留手剪与原声，按实拍时间线定插镜并连看同版预览 | 未实测 |
-| [xy-motion](modules/xy-motion/SKILL.md) | 1.0.0 | 视觉设计 · 拍前留意图，按交接声画设计和制作插镜 | 未实测 |
+| [xy-shoot](modules/xy-shoot/SKILL.md) | 1.1.0 | 拍摄与演示 · 定稿后排拍法，交接实拍时间线后再制插镜 | 未实测 |
+| [xy-rough](modules/xy-rough/SKILL.md) | 0.2.0 | 粗剪 · 辨认素材、选遍、补录、锁版交接 | 未实测 |
+| [xy-finish](modules/xy-finish/SKILL.md) | 1.1.0 | 精剪与审片 · 保留手剪与原声，按实拍时间线定插镜并连看同版预览 | 未实测 |
+| [xy-motion](modules/xy-motion/SKILL.md) | 1.1.0 | 视觉设计 · 拍前留意图，按交接声画设计和制作插镜 | 未实测 |
 | [xy-cover](modules/xy-cover/SKILL.md) | 1.1.2 | 视频封面 · 题意防误读、默认本人参与、拍法与标题层次、字形设计、实照合成边界与分端小图复核 | 未实测 |
 | [xy-cards](modules/xy-cards/SKILL.md) | 0.1.1 | 独立图文 · 小红书图文的截图、顺序与正文 | 未实测 |
 | [xy-safety](modules/xy-safety/SKILL.md) | 0.1.1 | 合规与分版 · 按实际行为、去向、隐私与版本逐端判断 | 未实测 |
 | [xy-release](modules/xy-release/SKILL.md) | 1.0.1 | 发布准备 · 分平台文案、版本校验与授权状态 | 未实测 |
 | [xy-retro](modules/xy-retro/SKILL.md) | 0.2.0 | 作品复盘 · 同类情境复验 | 未实测 |
-| [资源与工具适配](resources/README.md) | 0.6.2 | 本地只读映射、取材核对与可选个人来源 | 未实测 |
+| [资源与工具适配](resources/README.md) | 0.7.0 | 本地只读映射、取材核对、可选个人来源与剪辑对时 | 未实测 |
 
 ## 项目入口
 

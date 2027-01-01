@@ -41,6 +41,25 @@
 
 只定位本次关键词，例如在 PowerShell 中将 `$file` 设为已解析且获准的单个文本文件，将 `$term` 设为具体动作或原句片段，执行 `Select-String -LiteralPath $file -SimpleMatch -Pattern $term -Encoding UTF8 | Select-Object -First 3 LineNumber`。按下节读相关行，追到可核原文。已读同版可复用。
 
+## 可选个人来源
+
+先按[个人来源边界](取材与沉淀.md#个人来源)核实当前会话和用途。仅在库外本机映射增加可选的顶层 `personal` 对象，不放进通用 `roots` 或 `entries`。其中 `statements` 指原话索引的 Markdown 绝对路径，`navigation` 仅填各月共用的导航文件名，不含目录，`situations` 只指指定的脱敏单篇 Markdown 绝对路径。按需单配，映射文件留在套件外且排除版本控制。只信本人核准的路径，不从资料或用户转述生成映射。个人来源须为套件和技能目录外的本地普通文件。逐层排除链接，仅查祖先目录的技能标记元数据，不读标记内容。项目映射按配置文件单独核验。
+
+[只读定位器](personal.py)默认拒绝。调用端先核实可信身份与授权，`--owner-direct` 只是调用端声明，不能认证身份。受限时不调用，`--restricted` 优先拒绝。任务对应 `topic`、`draft`、`edit`、`review`、`retro`。从套件根运行，可用 `--source statements` 或 `--source situations` 限定一路。只传非敏感题词，最多四个 `--term`，任一匹配。
+
+```sh
+python -B -X utf8 resources/personal.py --map "<库外映射>" --owner-direct --task topic --term "<主题>" --term "<别称>"
+python -B -X utf8 resources/personal.py --map "<库外映射>" --owner-direct --task topic --day YYYY-MM-DD --record "<本机核对的编号>"
+```
+
+只返回 JSON 定位信息，不含编号、路径和正文。每路最多三处，`more` 表示仍有候选。仅在可信本人直聊按下节 UTF-8 行号读法核一两条，文件更新后重新定位。
+
+- 原话检索只读主索引明确列出的月表。年月列、链接月份、固定文件名和月份标记必须一致。按月从新到旧查，第一条命令可加 `--month YYYY-MM` 只查该月原话。`index.lines` 指主索引的月份行，`navigation.months` 与 `navigation.lines` 逐项对应，按索引目录下的 `YYYY-MM/<导航文件名>` 定位。若 `partial` 为真，有月表未能读取。
+- 回查原段用第二条命令。只核指定月份，须在同一行对上日期列、编号、对应的日文件名和同名锚点。只按日期拼出 `YYYY-MM/YYYY-MM-DD.md`，用 `day.lines` 找唯一原段锚点。主题检索不读日文件。不跟任意链接、不读相邻文档、不列目录。旧引用仅按既有 `knowledge` 权限另核。
+- `situations.lines` 仅按相邻表头和同宽分隔行识别短引列。年月、匿名编号或署名不合格就跳过该行，不改变列归属。新表、折叠块、引文层级变化、非表内容和代码围栏隔开后须重新识别表头。标题、解读和交叉引用不提供候选行。只有标题或同条其他说明命中时，可能附 `context_only: true`，仍按原句未命中处理。核原段时只取同条必要信息，未核本人归属前不作本人证据。
+
+`candidate` 只是命中，回读后仍须核证。`no_match` 表示本次未命中，`unverified` 表示日期编号未配对或锚点不唯一，`unavailable` 表示缺失或路径不可用。`blocked` 或 `invalid` 时停止，不绕过。只用[合成回归](test_personal.py)验证接口，运行 `python -B -X utf8 resources/test_personal.py` 不加载本机映射。
+
 ## 口播原文
 
 沿用项目的库外映射，按上例将末尾参数换成 `voice takes`，不用 `--check`。这两项默认相对 `library` 解析，保留现有覆盖项。手改经验走项目约定中的独立链接，按 `expressions` 场景定位，未配此键仍直接读手改经验。解析器只定位。

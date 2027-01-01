@@ -26,6 +26,8 @@
 !/resources/tools.md
 !/resources/catalog.json
 !/resources/resolve.py
+!/resources/personal.py
+!/resources/test_personal.py
 !/notices/
 !/notices/Hebe-MIT.txt
 !/notices/Humanizer-MIT.txt

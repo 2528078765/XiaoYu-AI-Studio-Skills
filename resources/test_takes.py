@@ -56,6 +56,7 @@ def main():
     save(root / "sources.json", manifest)
     save(root / "keep.json", [dict(source="A", start=0, end=1.6, reason="保留第一遍开场及气口"),
                               dict(source="B", start=2, end=4, reason="避开口误和重复开场")])
+    original = {k: sha(root / entry["file"]) for k, entry in manifest.items()}
     prep = call("prepare", root / "sources.json", root / "rough")
     require(prep["alternatives"][0]["phrase"] == "这里开始", "没有重复候选")
     plan = call("plan", prep["work"], root / "keep.json")
@@ -66,12 +67,22 @@ def main():
     srt = Path(plan["srt"]).read_text(encoding="utf-8-sig")
     require("00:00:01,840" in srt and "口误" not in srt and srt.count("这里开始") == 1, srt)
     call("preview", plan["work"], "--approved-plan", "stale", fail="版次不符")
-    rough = call("preview", plan["work"], "--approved-plan", plan["plan_id"])
+    receipt = Path(plan["work"]) / "render-request.json"
+    require(not receipt.exists(), "旧计划不得启动渲染")
+    rough = call("preview", plan["work"], "--plan-id", plan["plan_id"])
+    require(read(receipt) == {"plan_id": plan["plan_id"], "quality": "preview"}, "预览回执异常")
+    call("preview", plan["work"], "--plan-id", plan["plan_id"], fail="render-request.json")
+    require(all(sha(root / manifest[k]["file"]) == h for k, h in original.items()), "原片被改动")
     preview = Path(rough["output"])
     require(images(preview) == ["R"]*40 + ["B"]*50, "红蓝剪点错误")
     hz = frequencies(preview)
     require(all(abs(x-y) <= 5 for x, y in zip(hz, (400, 400, 800, 800))), str(hz))
     print("rough", preview, hz, flush=True)
+    # Pass the reviewed rough timeline directly to timing verification, without a lock file.
+    rough_digest = sha(preview)
+    aligned = call("finish", preview, root / "rough-timing", "--srt", plan["srt"])
+    require(aligned["clock"]["frames"] == plan["frames"] and sha(preview) == rough_digest
+            and aligned["check"]["已检查字幕块数"] == 2, "粗剪接续对时异常")
     # Flattened file only. No reference to the source EDL or the original timeline.
     hand = root / "手剪.mp4"
     hand.write_bytes(preview.read_bytes())
@@ -100,7 +111,8 @@ def main():
     ff("-i", hand, "-map", "0:v", "-map", "0:a", "-map", "0:a", "-c", "copy", multi)
     call("finish", multi, root / "multi", fail="2 音轨")
     evidence = dict(animated=animated, rough=rough, plan=plan, finish=result, hz=hz, verified_color_frames="R40 B6 G10 B34",
-                    no_words_srt=no_words, blocked=["two audio tracks", "stale plan", "recut handoff"])
+                    no_words_srt=no_words, rough_timing=aligned, originals_unchanged=True,
+                    blocked=["two audio tracks", "stale plan", "duplicate preview", "recut handoff"])
     save(root / "result.json", evidence)
     print("PASS", root / "result.json")
 

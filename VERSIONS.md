@@ -1,6 +1,22 @@
 # 版本索引
 
-总入口 `2.2.0` 从 `2.1.2` 接续。拍前按定稿通读选镜，交接后按实拍声画定时。新增可选[本机剪辑对时](resources/剪辑对时.md)，粗剪按委托选遍，精剪保留手剪原线。前版 xy-shoot、xy-motion、xy-finish 均为 1.0.0，xy-rough 为 0.1.1，资源与工具适配为 0.6.2。合成片验证不计真实作品。
+总入口 `3.2.1` 从 `3.2.0` 接续。[系列底图](modules/xy-motion/SKILL.md#系列底图)按使用者的本地索引核对原件和版本。前版 xy-motion 1.4.0、资源与工具适配 0.10.0。
+
+本次同步还包括[按镜查素材](resources/README.md#按镜查素材)。讨论具体镜头和拍前设计时先只读查询，按用途和动作找候选。交接后再看听原件，分清能否直用、需要改动、仅借方法、仅作参考和只供核查。与[经验检索](resources/README.md#按决定查经验)分别使用。无库时按本次获准材料继续。
+
+上一版 `3.2.0` 从 `3.1.1` 接续。纸面分镜、动效设计与精剪按[系列底图](modules/xy-motion/SKILL.md#系列底图)复用本机核准原图，制作与授权条件不变。前版 xy-shoot 1.4.0、xy-finish 2.1.1、xy-motion 1.3.0、资源与工具适配 0.9.1。
+
+上一版 `3.1.1` 从 `3.1.0` 接续。区分比较依据与画面呈现，历史经验只提示核查点，改留按当期证据判断。前版 xy-finish 为 2.1.0，资源与工具适配为 0.9.0。
+
+上一版 `3.1.0` 从 `3.0.0` 接续。选题到精剪按[实际决定查本地经验](resources/README.md#按决定查经验)，核原段与反例后再取舍。保留原有看听、确认与交接条件。前版 xy-topic 0.4.0、xy-screen 1.0.0、xy-script 1.0.0、xy-voice 0.7.0、xy-shoot 1.3.0、xy-rough 1.0.0、xy-finish 2.0.0、xy-motion 1.2.0、资源与工具适配 0.8.0。
+
+上一版 `3.0.0` 从 `2.3.0` 接续。正式新作在[主次对标](modules/xy-screen/SKILL.md#主次对标)实看实听、[骨架认可](xy-guide/SKILL.md#这次先交什么)后按章写讨论稿，逐轮核观看动机。改稿、定稿和单项委托按原范围接续。按[交接意图](modules/xy-rough/SKILL.md#判断谁剪)分清本人手剪与 Codex 粗剪，接续动效设计不要求中途锁版。精剪核系列画面和注视点，发布按成片配章节。合成回归不计真实作品。
+
+前版 xy-topic 0.3.1、xy-screen 0.2.1、xy-script 0.10.0、xy-voice 0.6.0、xy-shoot 1.2.0、xy-rough 0.3.0、xy-finish 1.2.0、xy-motion 1.1.0、xy-release 1.0.1、资源与工具适配 0.7.0。
+
+上一版 `2.3.0` 从 `2.2.0` 接续。沿用原有确认、审核与制作权限，按[用途](xy-guide/references/接入与工程.md#更新稿件)分阶段交正式录屏版与初剪后动效设计版。前版 xy-script 为 0.9.0，xy-shoot、xy-finish 均为 1.1.0，xy-rough 为 0.2.0。合成示例只核格式与交接，真实作品待验。
+
+上一版 `2.2.0` 从 `2.1.2` 接续。拍前按定稿通读选镜，交接后按实拍声画定时。新增可选[本机剪辑对时](resources/剪辑对时.md)，粗剪按委托选遍，精剪保留手剪原线。前版 xy-shoot、xy-motion、xy-finish 均为 1.0.0，xy-rough 为 0.1.1，资源与工具适配为 0.6.2。合成片验证不计真实作品。
 
 上一版 `2.1.2` 从 `2.1.1` 接续。修正短引表头识别和技能目录隔离，资源与工具适配从 0.6.1 接续。
 
@@ -16,21 +32,21 @@
 
 | 入口 | 版本 | 职能 | 真实作品 |
 | --- | --- | --- | --- |
-| [xy-guide](xy-guide/SKILL.md) | 2.2.0 | 总入口 · 按意图、证据和确认状态推进 | 未实测 |
-| [xy-topic](modules/xy-topic/SKILL.md) | 0.3.1 | 选题 · 任务、证据和案例取舍 | 未实测 |
-| [xy-screen](modules/xy-screen/SKILL.md) | 0.2.1 | 对标拉片 · 主次参考、时码和归档 | 未实测 |
-| [xy-script](modules/xy-script/SKILL.md) | 0.9.0 | 编导 · 一屏骨架、可念稿、实操送审稿与分端纯提词 | 未实测 |
-| [xy-voice](modules/xy-voice/SKILL.md) | 0.6.0 | 口播审稿 · 写前读同场景、手改对照与原样通过 | 未实测 |
-| [xy-shoot](modules/xy-shoot/SKILL.md) | 1.1.0 | 拍摄与演示 · 定稿后排拍法，交接实拍时间线后再制插镜 | 未实测 |
-| [xy-rough](modules/xy-rough/SKILL.md) | 0.2.0 | 粗剪 · 辨认素材、选遍、补录、锁版交接 | 未实测 |
-| [xy-finish](modules/xy-finish/SKILL.md) | 1.1.0 | 精剪与审片 · 保留手剪与原声，按实拍时间线定插镜并连看同版预览 | 未实测 |
-| [xy-motion](modules/xy-motion/SKILL.md) | 1.1.0 | 视觉设计 · 拍前留意图，按交接声画设计和制作插镜 | 未实测 |
+| [xy-guide](xy-guide/SKILL.md) | 3.2.1 | 总入口 · 按意图、证据和确认状态推进 | 未实测 |
+| [xy-topic](modules/xy-topic/SKILL.md) | 0.5.0 | 选题 · 任务、证据和案例取舍 | 未实测 |
+| [xy-screen](modules/xy-screen/SKILL.md) | 1.1.0 | 对标拉片 · 主次参考、时码和归档 | 未实测 |
+| [xy-script](modules/xy-script/SKILL.md) | 1.1.0 | 编导 · 章节骨架、认可后写讨论稿、实操送审稿与分端纯提词 | 未实测 |
+| [xy-voice](modules/xy-voice/SKILL.md) | 0.8.0 | 口播审稿 · 写前读同场景、手改对照与原样通过 | 未实测 |
+| [xy-shoot](modules/xy-shoot/SKILL.md) | 1.5.0 | 拍摄与演示 · 定稿后排拍法，交接实拍时间线后再制插镜 | 未实测 |
+| [xy-rough](modules/xy-rough/SKILL.md) | 1.1.0 | 粗剪 · 按交接意图选遍、同步、补录与接续设计 | 未实测 |
+| [xy-finish](modules/xy-finish/SKILL.md) | 2.2.0 | 精剪与审片 · 按粗剪或手剪核节奏、注视点和带声预览 | 未实测 |
+| [xy-motion](modules/xy-motion/SKILL.md) | 1.4.1 | 视觉设计 · 拍前留意图，按交接声画设计和制作插镜 | 未实测 |
 | [xy-cover](modules/xy-cover/SKILL.md) | 1.1.2 | 视频封面 · 题意防误读、默认本人参与、拍法与标题层次、字形设计、实照合成边界与分端小图复核 | 未实测 |
 | [xy-cards](modules/xy-cards/SKILL.md) | 0.1.1 | 独立图文 · 小红书图文的截图、顺序与正文 | 未实测 |
 | [xy-safety](modules/xy-safety/SKILL.md) | 0.1.1 | 合规与分版 · 按实际行为、去向、隐私与版本逐端判断 | 未实测 |
-| [xy-release](modules/xy-release/SKILL.md) | 1.0.1 | 发布准备 · 分平台文案、版本校验与授权状态 | 未实测 |
+| [xy-release](modules/xy-release/SKILL.md) | 1.1.0 | 发布准备 · 按成片配章节、分平台文案、版本校验与授权状态 | 未实测 |
 | [xy-retro](modules/xy-retro/SKILL.md) | 0.2.0 | 作品复盘 · 同类情境复验 | 未实测 |
-| [资源与工具适配](resources/README.md) | 0.7.0 | 本地只读映射、取材核对、可选个人来源与剪辑对时 | 未实测 |
+| [资源与工具适配](resources/README.md) | 0.10.1 | 本地映射、可选个人来源、经验与素材检索、剪辑对时 | 未实测 |
 
 ## 项目入口
 

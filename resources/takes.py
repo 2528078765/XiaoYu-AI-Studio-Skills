@@ -293,7 +293,8 @@ def main():
     plan.add_argument("selection", type=Path)
     preview = sub.add_parser("preview")
     preview.add_argument("plan", type=Path)
-    preview.add_argument("--approved-plan", required=True, help="only after actual approval of this plan")
+    preview.add_argument("--plan-id", "--approved-plan", dest="plan_id", required=True,
+                         help="reviewed plan digest for an in-scope local rough preview, not a user sign-off")
     hand = sub.add_parser("finish")
     hand.add_argument("media", type=Path)
     hand.add_argument("out", type=Path)
@@ -328,9 +329,10 @@ def main():
     work = args.plan.resolve(strict=True)
     scope(work, True)
     require(read(work.parent / "mode.json") == "rough" and work.name.startswith("plan-")
-            and args.approved_plan == plan_id(work), "非粗剪计划或版次不符")
+            and args.plan_id == plan_id(work), "非粗剪计划或版次不符")
     # Reserve this revision once. An interrupted render requires checking the existing receipt.
-    save(work / "render-request.json", {"plan_id": args.approved_plan})
+    save(work / "render-request.json", {"plan_id": args.plan_id, "quality": "preview"})
+    # The local rough-cut brief covers preview rendering only. This flag never locks a cut.
     result = takes(work, "render", edl=str(work / "selection.json"), approved=True,
                    quality="preview", inspect=True)
     report = verify(work, local(work, result["output"]), read(work / "plan.json"),

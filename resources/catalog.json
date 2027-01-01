@@ -49,6 +49,16 @@
     "04-创作经验/文案与口播/实拍口播对照.md",
     "file"
   ],
+  "shots": [
+    "reels",
+    "参考研究/镜头语言与留人经验.md",
+    "file"
+  ],
+  "visual": [
+    "reels",
+    "参考研究/视觉拆解.md",
+    "file"
+  ],
   "cuts": [
     "library",
     "04-创作经验/剪辑与视觉审美/剪辑判断案例.md",
@@ -83,6 +93,11 @@
     "character",
     ".",
     "dir"
+  ],
+  "seriesBackground": [
+    "seriesBackground",
+    ".",
+    "file"
   ],
   "motion": [
     "assets",

@@ -327,8 +327,21 @@ def main():
     g.add_argument("question")
     g.add_argument("--research",type=Path)
     g.add_argument("--cases",type=Path)
+    g.add_argument("--map",type=Path,help="只查映射中获准的经验资料")
+    g.add_argument("--source",choices=("shots","visual","cuts"))
+    g.add_argument("--read",type=int,choices=(1,2,3),help="读指定候选的原段")
+    m = subs.add_parser("assets", help="只查本机已盘点的素材，不查经验或个人来源")
+    m.add_argument("question", help="动作、场景和注视对象，或精确素材 ID")
+    m.add_argument("--map", type=Path, required=True)
+    m.add_argument("--mode", choices=("direct","adapt","method","reference","pending","discard"))
+    m.add_argument("--type", help="按盘点类型精确限定")
+    m.add_argument("--read", type=int, choices=(1,2,3), help="展开对应原件及可看听媒体的位置")
     a = parser.parse_args()
-    if a.action=="prepare":
+    if a.action=="assets":
+        sys.path.insert(0, str(HERE.parents[2] / "resources"))
+        from materials import lookup
+        print(pack(lookup(a.map, a.question, a.mode, a.type, a.read)))
+    elif a.action=="prepare":
         require("://" not in a.source, "仅支持已获准的本地视频")
         p = Path(a.source).resolve(strict=True)
         require(not a.out.resolve().is_relative_to(HERE.parents[2]), "分析输出须在套件之外")
@@ -340,7 +353,19 @@ def main():
     elif a.action=="export":
         export(verify(a.record),a.segment)
     else:
-        find(a.question,a.research,a.cases)
+        if a.map:
+            require(not (a.research or a.cases), "映射查询不混用单独文件")
+            sys.path.insert(0, str(HERE.parents[2] / "resources"))
+            from experience import lookup
+            try:
+                lookup(a.map, a.question, a.source, a.read)
+            except (OSError, RuntimeError, ValueError) as exc:
+                message = str(exc) if type(exc) is ValueError else "映射不可读，请核对本机配置"
+                print("经验检索未完成，" + message + "。不以缺项推断不存在案例。", file=sys.stderr)
+                sys.exit(2)
+        else:
+            require(not (a.source or a.read), "请提供 --map")
+            find(a.question,a.research,a.cases)
 
 
 if __name__ == "__main__":

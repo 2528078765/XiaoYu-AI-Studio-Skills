@@ -29,6 +29,10 @@
 !/resources/剪辑对时.md
 !/resources/catalog.json
 !/resources/resolve.py
+!/resources/experience.py
+!/resources/test_experience.py
+!/resources/materials.py
+!/resources/test_materials.py
 !/resources/personal.py
 !/resources/test_personal.py
 !/notices/
